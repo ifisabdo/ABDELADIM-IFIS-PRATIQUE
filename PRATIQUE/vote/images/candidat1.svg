@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#2e7d32"/>
+  <circle cx="200" cy="110" r="55" fill="#a5d6a7"/>
+  <ellipse cx="200" cy="260" rx="90" ry="70" fill="#a5d6a7"/>
+  <text x="200" y="285" text-anchor="middle" fill="#fff" font-family="Arial" font-size="14">Amadou Diallo</text>
+</svg>

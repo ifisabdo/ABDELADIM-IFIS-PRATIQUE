@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="300" viewBox="0 0 400 300">
+  <rect width="400" height="300" fill="#bdbdbd"/>
+  <circle cx="200" cy="110" r="55" fill="#eeeeee"/>
+  <ellipse cx="200" cy="260" rx="90" ry="70" fill="#eeeeee"/>
+  <text x="200" y="285" text-anchor="middle" fill="#616161" font-family="Arial" font-size="14">Photo indisponible</text>
+</svg>

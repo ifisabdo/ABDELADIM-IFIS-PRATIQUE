@@ -1,0 +1,438 @@
+/**
+ * style.css
+ * Feuille de styles du Système de Vote Électronique
+ * Design moderne, responsive (Mobile / Tablette / Desktop)
+ */
+
+/* ============================================================
+   Variables CSS et reset
+   ============================================================ */
+:root {
+    --couleur-principale: #2e7d32;
+    --couleur-principale-hover: #1b5e20;
+    --couleur-secondaire: #546e7a;
+    --couleur-fond: #f5f7fa;
+    --couleur-texte: #263238;
+    --couleur-blanc: #ffffff;
+    --ombre-legere: 0 2px 8px rgba(0, 0, 0, 0.08);
+    --ombre-carte: 0 4px 20px rgba(0, 0, 0, 0.12);
+    --rayon-bordure: 12px;
+    --transition: 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--couleur-fond);
+    color: var(--couleur-texte);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ============================================================
+   En-tête
+   ============================================================ */
+.header {
+    background: linear-gradient(135deg, var(--couleur-principale), #43a047);
+    color: var(--couleur-blanc);
+    padding: 2rem 0;
+    box-shadow: var(--ombre-carte);
+}
+
+.header h1 {
+    font-size: 1.8rem;
+    margin-bottom: 0.3rem;
+}
+
+.subtitle {
+    opacity: 0.9;
+    font-size: 1rem;
+    margin-bottom: 1rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: var(--couleur-blanc);
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.15);
+    transition: background var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* ============================================================
+   Messages d'alerte
+   ============================================================ */
+.alert {
+    padding: 1rem 1.25rem;
+    border-radius: var(--rayon-bordure);
+    margin: 1.5rem 0;
+    font-weight: 500;
+    box-shadow: var(--ombre-legere);
+}
+
+.alert-success {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    border-left: 4px solid #2e7d32;
+}
+
+.alert-error {
+    background-color: #ffebee;
+    color: #c62828;
+    border-left: 4px solid #c62828;
+}
+
+.alert-warning {
+    background-color: #fff8e1;
+    color: #f57f17;
+    border-left: 4px solid #f57f17;
+}
+
+.alert-info {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    border-left: 4px solid #1565c0;
+}
+
+/* ============================================================
+   Grille de cartes candidats
+   ============================================================ */
+main {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+.cards-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+}
+
+/* Tablette : 2 colonnes */
+@media (min-width: 600px) {
+    .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Desktop : 3 colonnes */
+@media (min-width: 992px) {
+    .cards-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .header h1 {
+        font-size: 2.2rem;
+    }
+}
+
+.card {
+    background: var(--couleur-blanc);
+    border-radius: var(--rayon-bordure);
+    overflow: hidden;
+    box-shadow: var(--ombre-carte);
+    transition: transform var(--transition), box-shadow var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+}
+
+.card-image {
+    height: 200px;
+    overflow: hidden;
+    background: #e0e0e0;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 1.25rem;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.card-title {
+    font-size: 1.25rem;
+    color: var(--couleur-principale);
+    margin-bottom: 0.75rem;
+}
+
+.card-programme {
+    font-size: 0.95rem;
+    color: var(--couleur-secondaire);
+    margin-bottom: 1.25rem;
+    flex: 1;
+}
+
+/* ============================================================
+   Boutons
+   ============================================================ */
+.btn-voter {
+    display: inline-block;
+    background-color: var(--couleur-principale);
+    color: var(--couleur-blanc);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color var(--transition), transform var(--transition);
+    text-align: center;
+    width: 100%;
+}
+
+.btn-voter:hover {
+    background-color: var(--couleur-principale-hover);
+    transform: scale(1.02);
+}
+
+.btn-secondary {
+    display: inline-block;
+    background-color: var(--couleur-secondaire);
+    color: var(--couleur-blanc);
+    border: none;
+    padding: 0.75rem 1.5rem;
+    border-radius: 8px;
+    font-size: 1rem;
+    cursor: pointer;
+    text-decoration: none;
+    transition: background-color var(--transition);
+}
+
+.btn-secondary:hover {
+    background-color: #37474f;
+}
+
+/* ============================================================
+   Modal (formulaire de vote)
+   ============================================================ */
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: var(--couleur-blanc);
+    border-radius: var(--rayon-bordure);
+    padding: 2rem;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: var(--ombre-carte);
+    position: relative;
+    animation: apparition 0.3s ease;
+}
+
+@keyframes apparition {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 0.75rem;
+    right: 1rem;
+    background: none;
+    border: none;
+    font-size: 1.75rem;
+    cursor: pointer;
+    color: var(--couleur-secondaire);
+    line-height: 1;
+}
+
+.modal-close:hover {
+    color: var(--couleur-texte);
+}
+
+.modal-candidat {
+    margin: 1rem 0 1.5rem;
+    padding: 0.75rem;
+    background: #e8f5e9;
+    border-radius: 8px;
+}
+
+.form-group {
+    margin-bottom: 1.25rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 0.75rem 1rem;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color var(--transition);
+}
+
+.form-group input:focus {
+    outline: none;
+    border-color: var(--couleur-principale);
+}
+
+.form-actions {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+}
+
+.form-actions .btn-voter,
+.form-actions .btn-secondary {
+    flex: 1;
+    min-width: 120px;
+}
+
+/* ============================================================
+   Page résultats
+   ============================================================ */
+.stats-summary {
+    background: var(--couleur-blanc);
+    padding: 1rem 1.5rem;
+    border-radius: var(--rayon-bordure);
+    box-shadow: var(--ombre-legere);
+    margin-bottom: 1.5rem;
+}
+
+.table-responsive {
+    overflow-x: auto;
+    background: var(--couleur-blanc);
+    border-radius: var(--rayon-bordure);
+    box-shadow: var(--ombre-carte);
+}
+
+.resultats-table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 500px;
+}
+
+.resultats-table th,
+.resultats-table td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid #eceff1;
+}
+
+.resultats-table th {
+    background: var(--couleur-principale);
+    color: var(--couleur-blanc);
+    font-weight: 600;
+}
+
+.resultats-table tbody tr:hover {
+    background: #f5f5f5;
+}
+
+.badge-votes {
+    display: inline-block;
+    background: var(--couleur-principale);
+    color: var(--couleur-blanc);
+    padding: 0.25rem 0.75rem;
+    border-radius: 20px;
+    font-weight: 700;
+}
+
+.barre-progression {
+    position: relative;
+    background: #eceff1;
+    border-radius: 8px;
+    height: 28px;
+    min-width: 120px;
+    overflow: hidden;
+}
+
+.barre-remplissage {
+    height: 100%;
+    background: linear-gradient(90deg, #66bb6a, var(--couleur-principale));
+    border-radius: 8px;
+    transition: width 0.5s ease;
+}
+
+.barre-texte {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.back-link {
+    margin-top: 2rem;
+}
+
+.no-data {
+    text-align: center;
+    padding: 2rem;
+    color: var(--couleur-secondaire);
+    font-size: 1.1rem;
+}
+
+/* ============================================================
+   Pied de page
+   ============================================================ */
+.footer {
+    background: var(--couleur-texte);
+    color: rgba(255, 255, 255, 0.8);
+    text-align: center;
+    padding: 1.25rem 0;
+    margin-top: auto;
+    font-size: 0.9rem;
+}
